@@ -1,0 +1,32 @@
+:root{--bg:#12100c;--panel:#1c1913;--panel2:#242017;--text:#f2ead8;--muted:#a89f8a;--accent:#e8b44a;--line:#37301f;--up:#7bc47f;--down:#e0655a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.shell{max-width:1180px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{background:none;border:0;color:var(--text);font-size:22px;font-weight:800;cursor:pointer}.mark{color:var(--accent)}
+.demo{background:#3a2d10;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0}.nav{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}.nav.on{color:#161207;background:var(--accent);font-weight:700}
+main{padding:8px 0 32px}h1{font-size:30px}h2{margin-top:28px}
+.hero{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px}.stats div{display:flex;flex-direction:column}.stats b{font-size:22px;color:var(--accent)}.stats span{color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;color:var(--text);text-align:left}
+.cardmain{background:none;border:0;color:inherit;display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;font-size:15px}
+.badge{border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;width:fit-content;background:#2c2618;color:var(--accent)}
+.badge.migrated{background:#17301b;color:var(--up)}.badge.ready{background:#3a2d10;color:var(--accent)}.badge.incident{background:#3a1712;color:var(--down)}
+.row{display:flex;align-items:center}.wrap{flex-wrap:wrap}.gap{gap:8px}.controls{margin:18px 0}
+input,select,textarea{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit}
+label{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.chip{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}.chip.on{background:var(--accent);color:#161207;font-weight:700}
+.btn{background:var(--accent);color:#161207;border:0;border-radius:11px;padding:10px 16px;font-weight:800;cursor:pointer;margin:6px 6px 6px 0}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel)}
+.bar{height:6px;background:#2c2618;border-radius:99px;margin-top:5px}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media(max-width:820px){.grid2{grid-template-columns:1fr}h1{font-size:24px}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.muted{color:var(--muted)}.small{font-size:12px}.up{color:var(--up)}.down{color:var(--down)}
+.notice{background:#2c2618;border:1px solid var(--accent);border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:10px}
+.alert{background:#3a1712;border:1px solid var(--down);border-radius:12px;padding:14px;margin:12px 0}
+.drop{border:1.5px dashed var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.thumb{width:120px;height:120px;object-fit:cover;border-radius:14px}
+.life li{margin:8px 0;color:var(--muted)}.life li.done{color:var(--up)}
+footer{border-top:1px solid var(--line);padding:16px 0}

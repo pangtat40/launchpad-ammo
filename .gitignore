@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.ammora-start.lock
+data/
+.env
+.env.local
+next-env.d.ts
+out/
+.next-static/
+.next-build/
+tsconfig.tsbuildinfo
