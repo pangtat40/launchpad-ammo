@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { tokens, creators, stageLabel, type Token } from "@/lib/data";
 import { brand, chainProfile, graduationPolicy, blockedConfig } from "@/lib/config";
+import { realDeployment, fetchRealLamo, quoteBuyLamo, type RealLamo } from "@/lib/real";
 const Chart = dynamic(() => import("./Chart"), { ssr: false });
 
 type View = "discover" | "detail" | "saved" | "creators" | "creator" | "create" | "portfolio" | "manage" | "revenue" | "releases" | "liquidity" | "earn" | "settings" | "start" | "help" | "policies" | "operator" | "terminal";
@@ -21,7 +22,7 @@ export default function App() {
   const [settings, setSettings] = useState<Record<string, unknown>>({ displayName: brand.name });
   const [notice, setNotice] = useState(""); const [giwa, setGiwa] = useState<string>("Not checked yet.");
   const [tab, setTab] = useState("Overview"); const [side, setSide] = useState<"buy" | "sell">("buy");
-  const [amount, setAmount] = useState("0.10"); const [creatorSel, setCreatorSel] = useState(creators[0]);
+  const [amount, setAmount] = useState("0.10"); const [real, setReal] = useState<RealLamo | null>(null); const [realErr, setRealErr] = useState(""); const [quoteOut, setQuoteOut] = useState(""); const [creatorSel, setCreatorSel] = useState(creators[0]);
 
   // Local stack: /api/state file store. Public static DEMO (GitHub Pages):
   // honest browser-local fallback — same shapes, localStorage only.
@@ -31,6 +32,7 @@ export default function App() {
   const localState = () => {
     try { return JSON.parse(localStorage.getItem("launchpad-ammo-demo") ?? "{}"); } catch { return {}; }
   };
+  useEffect(() => { fetchRealLamo().then(setReal).catch(() => setRealErr("Live GIWA Sepolia read failed; sample data below is not substituted for LAMO.")); }, []);
   useEffect(() => {
     fetch("/api/state").then(async (r) => { if (!r.ok) throw new Error("no api"); applyState(await r.json()); })
       .catch(() => applyState({ saved: ["ammo"], settings: { displayName: brand.name }, ...localState() }));
@@ -66,7 +68,7 @@ export default function App() {
     <div className="shell">
       <header>
         <button className="brand" onClick={() => setView("discover")}><span className="mark">{brand.logoMark}</span> {displayName}</button>
-        <span className="demo">DEMO · sample data · no financial transactions</span>
+        <span className="demo">GIWA Sepolia testnet · LAMO live on-chain · other launches are sample data</span>
         <div className="row gap">
           <label className="small muted">Preview scenario
             <select value={scenario} onChange={(e) => setScenario(e.target.value as Scenario)}>
@@ -80,7 +82,7 @@ export default function App() {
 
       {view === "discover" && (<main>
         <section className="hero"><h1>{brand.tagline}</h1>
-          <p className="muted">Fictional launches for review. New-launch graduation recommendation: <b>{graduationPolicy.targetWeth} WETH</b> net quote reserve (owner review required; real creation disabled until a matching Config is confirmed on {chainProfile.chainName}).</p>
+          <p className="muted">LAMO below is live on GIWA Sepolia testnet under our registered Config #212; the other launches are fictional samples for review. Graduation target: <b>{graduationPolicy.targetWeth} WETH</b> net quote reserve (owner review required; real creation disabled until a matching Config is confirmed on {chainProfile.chainName}).</p>
           <div className="stats">
             <div><b>{tokens.length}</b><span>sample launches</span></div>
             <div><b>{counts.graduated}</b><span>Migrated (status 3)</span></div>
@@ -88,7 +90,14 @@ export default function App() {
             <div><b>{counts.incident}</b><span>incident, no pool</span></div>
             <div><b>{tokens.reduce((a, t) => a + t.volumeWeth, 0).toFixed(1)} WETH</b><span>sample volume</span></div>
           </div></section>
-        <h2>Featured</h2>
+        <h2>Live on GIWA Sepolia</h2>
+        {real ? <section className="panel"><div className="row wrap gap"><img src={realDeployment.logo} alt="LAMO logo" className="thumb" />
+          <div><h3>{real.name} ({real.symbol}) — real testnet token</h3>
+          <p className="small">Status {real.status} (on curve) · Config #{realDeployment.configId} · price ≈ {real.priceWeth.toExponential(3)} WETH · quote reserve {real.quoteReserveWeth.toFixed(5)} / {real.targetWeth} WETH ({(real.quoteReserveWeth / real.targetWeth * 100).toFixed(3)}% to graduation) · base reserve {Math.round(real.baseReserve).toLocaleString()} LAMO · supply {real.totalSupply.toLocaleString()} · creator holds {real.creatorBalance.toLocaleString(undefined,{maximumFractionDigits:2})} LAMO</p>
+          <div className="bar"><i style={{ width: `${Math.max(0.5, real.quoteReserveWeth / real.targetWeth * 100)}%` }} /></div>
+          <p className="small muted">Token {realDeployment.token} · Curve {realDeployment.curve} · read at block {real.blockNumber}. Testnet only — no real funds.</p></div></div></section>
+        : <p className="muted">{realErr || "Reading LAMO from GIWA Sepolia…"}</p>}
+        <h2>Featured (sample)</h2>
         <div className="cards">{tokens.slice(0, 3).map((t) => <TokenCard key={t.id} t={t} open={open} saved={saved} toggle={async () => post("saved", saved.includes(t.id) ? saved.filter((x) => x !== t.id) : [...saved, t.id])} />)}</div>
         <div className="row wrap gap controls">
           <input aria-label="Search tokens" placeholder="Search name, symbol, creator…" value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -129,6 +138,7 @@ export default function App() {
           <div className="row gap"><button className={side === "buy" ? "chip on" : "chip"} onClick={() => setSide("buy")}>Buy</button>
           <button className={side === "sell" ? "chip on" : "chip"} onClick={() => setSide("sell")}>Sell</button></div>
           <label>Amount (WETH)<input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" /></label>
+          {real && <><button className="chip" onClick={async () => { try { const out = await quoteBuyLamo(parseFloat(amount) || 0); setQuoteOut(`Live curve quote: ${amount} WETH ≈ ${out.toLocaleString(undefined,{maximumFractionDigits:2})} LAMO (1% fee included).`); } catch { setQuoteOut("Quote read failed."); } }}>Live LAMO quote</button>{quoteOut && <p className="small">{quoteOut}</p>}</>}
           <p className="small muted">Preview only. Final-buy checks (terminal-dust / wouldLeaveTerminalDust / graduation-boundary) run against the real curve in GIWA mode before any approval.</p>
           <button className="btn" disabled={sel.stage === "incident"} onClick={async () => { await post("receipt", { kind: side, symbol: sel.symbol, amount, status: "preview — not submitted (demo)", at: new Date().toISOString() }); setNotice("Preview receipt recorded. Nothing was submitted."); }}>Review {side} preview</button>
           <button className="btn ghost" disabled title="Real creation/migration requires confirmed Config and wallet signature">Graduate (disabled in demo)</button>
@@ -239,6 +249,10 @@ function Operator({ giwa, setGiwa, settings, setSettings, post, setNotice }: { g
           } catch (e) { setGiwa(JSON.stringify({ ok: false, error: e instanceof Error ? e.message : "RPC read failed", note: "Live read failed; DEMO data is not substituted." })); }
         }
       }}>Run read-only check</button></section>
+    <section className="panel"><h2>Registered Config #212 (real, GIWA Sepolia)</h2>
+      <ul className="small"><li>Registry {realDeployment.registry}</li><li>Config hash {realDeployment.configHash}</li>
+      <li>Factory {realDeployment.factory}</li><li>Economics: supply 1,000,000,000 · decimals 9 · 6.5 WETH net-quote-reserve target · Concentrated · 1% fee, 50/50 Creator/Partner · creation fee 0</li>
+      <li>First token LAMO {realDeployment.token} on curve {realDeployment.curve}</li></ul></section>
     <section className="panel"><h2>Policy qualification</h2>
       <ul className="small"><li>totalSupply ≥ worstCaseCurveBaseSold + grossMigrationBaseRequired + lockedBaseTotal</li>
       <li>quote reserve after surplus/fees ≥ grossMigrationQuoteRequired</li>

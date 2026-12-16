@@ -1,1 +1,52 @@
-{"also":"AWAITING_OWNER","appDir":"~/workspace/launchpad-ammo/app","blockers":["owner economics review (supply/fees/recipients/locks)","Cloudinary operator connection","Config registration/confirmation on GIWA Sepolia 91342 with owner wallet","hosting/provider + paid plan choice for Deploy"],"completed":["discovery/detail/terminal","saved/creators/profiles","guided creation + local upload storage","portfolio/manage/revenue/releases/liquidity/earn","settings/getting-started/help/policies/operator","scenario selector","GIWA read-only check","persistence across restart"],"mode":"DEMO (sample data, no financial transactions)","nextStep":"Owner reviews preview, then answers economics choices; deployment stays locked until explicit Deploy choice.","note":"Space launchpad-ammo untouched. No wallet transaction, no invented addresses/Config IDs/recipients.","previewUrl":"http://127.0.0.1:3000","serverSession":"proc_64caf08a0131 (restarted after SIGTERM ended proc_0f0eaadc48e9) (npm run start:local, managed background session)","stack":{"charts":"lightweight-charts 5.4.0","next":"16.5.2","node":"24.22.1","react":"19.3.1","sdk":"@ammora-protocol/sdk 0.4.3","viem":"2.55.18"},"state":"LOCAL_REVIEW_READY"}
+{
+ "also": "AWAITING_OWNER",
+ "appDir": "~/workspace/launchpad-ammo/app",
+ "blockers": [
+  "metadata storage for first token (Cloudinary not connected; app upload local-demo only)",
+  "hosting/provider + paid plan choice for Deploy"
+ ],
+ "completed": [
+  "discovery/detail/terminal",
+  "saved/creators/profiles",
+  "guided creation + local upload storage",
+  "portfolio/manage/revenue/releases/liquidity/earn",
+  "settings/getting-started/help/policies/operator",
+  "scenario selector",
+  "GIWA read-only check",
+  "persistence across restart"
+ ],
+ "mode": "DEMO (sample data, no financial transactions)",
+ "nextStep": "User provides first token name/symbol/image/description/links + storage choice; build metadata JSON, signing page for createLaunch(name,symbol,metadataURI,212) value 0, user signs.",
+ "note": "Space launchpad-ammo untouched. No wallet transaction, no invented addresses/Config IDs/recipients.",
+ "previewUrl": "http://127.0.0.1:3000",
+ "serverSession": "proc_64caf08a0131 (restarted after SIGTERM ended proc_0f0eaadc48e9) (npm run start:local, managed background session)",
+ "stack": {
+  "charts": "lightweight-charts 5.4.0",
+  "next": "16.5.2",
+  "node": "24.22.1",
+  "react": "19.3.1",
+  "sdk": "@ammora-protocol/sdk 0.4.3",
+  "viem": "2.55.18"
+ },
+ "state": "LOCAL_REVIEW_READY",
+ "configPreview": {
+  "expectedConfigId": "212",
+  "simulatedConfigHash": "0x32d0003792fb5e0fe43b5219a9108e6f78e0e25492e0f81bdb9d7baa8e2f7848",
+  "registry": "0x6d043014972b87406C4757a5f2d655A24e0b0aF9",
+  "chainId": 91342,
+  "gasEstimate": "490315",
+  "previewBlock": "44031851",
+  "files": "~/workspace/launchpad-ammo/config/{launch-config.json,preview.json,SIGNING.md}"
+ },
+ "configRegistered": {
+  "configId": "212",
+  "configHash": "0x32d0003792fb5e0fe43b5219a9108e6f78e0e25492e0f81bdb9d7baa8e2f7848",
+  "tx": "0x135a1f4b71462bf6d81e83b42fbf546135d4d7e34e7dadb8e32ae53d41290fd1",
+  "block": "44036689",
+  "registry": "0x6d043014972b87406C4757a5f2d655A24e0b0aF9",
+  "factory": "0x35353a2Dab7426EcCAe6f5FB267702a542ab68fA",
+  "owner": "0x0ee4f619c0Dd2634b2A2A9c8Bd22e78024e94792",
+  "decimals": 9,
+  "verified": "get(212)/getIdentity/configHash/enabled match economics"
+ }
+}
