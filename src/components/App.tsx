@@ -82,7 +82,7 @@ export default function App() {
 
       {view === "discover" && (<main>
         <section className="hero"><h1>{brand.tagline}</h1>
-          <p className="muted">LAMO below is live on GIWA Sepolia testnet under our registered Config #212; the other launches are fictional samples for review. Graduation target: <b>{graduationPolicy.targetWeth} WETH</b> net quote reserve (owner review required; real creation disabled until a matching Config is confirmed on {chainProfile.chainName}).</p>
+          <p className="muted">LAMO below is live on GIWA Sepolia testnet under our registered Config #212; the other launches are fictional samples for review. Graduation target: <b>{graduationPolicy.targetWeth} WETH</b> net quote reserve, Concentrated destination, 1% fee split 50/50 Creator/Partner.</p>
           <div className="stats">
             <div><b>{tokens.length}</b><span>sample launches</span></div>
             <div><b>{counts.graduated}</b><span>Migrated (status 3)</span></div>
